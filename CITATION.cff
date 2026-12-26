@@ -3,6 +3,8 @@ message: "If you use this code, certificate data, or formalization, please cite 
 title: "Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of Werner-Holevo channels in every dimension"
 version: "1.0.0"
 date-released: "2026-12-26"
+doi: "10.5281/zenodo.25665803"
+repository-code: "https://github.com/silverdavi/girard-werner-holevo"
 license: "MIT"
 type: software
 authors:

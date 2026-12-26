@@ -1,6 +1,11 @@
 # Explicit orthogonal unitary bases of symmetric matrices in every dimension
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25665803.svg)](https://doi.org/10.5281/zenodo.25665803)
+
 Companion code, exact integer certificates, standalone Lean 4.36.0 formalization, and manuscript source for **"Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of Werner--Holevo channels in every dimension"** by David H. Silver.
+
+- GitHub repository: https://github.com/silverdavi/girard-werner-holevo
+- Zenodo archive (concept DOI): https://doi.org/10.5281/zenodo.25665803
 
 ## Theorem
 
@@ -72,6 +77,8 @@ Cite using `CITATION.cff` or the following BibTeX entry:
   title   = {Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of {W}erner--{H}olevo channels in every dimension},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25665803},
+  url     = {https://github.com/silverdavi/girard-werner-holevo},
   license = {MIT}
 }
 ```
