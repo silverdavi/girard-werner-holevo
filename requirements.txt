@@ -1,0 +1,4 @@
+# Core verification scripts (analysis/audit.py, verify_blocks_and_tiles.py,
+# verify_small_d.py, verify_schedules.py, tamper.py) require only the Python 3.12+
+# standard library. The plotting script (analysis/plot_figures.py) uses matplotlib.
+matplotlib==3.11.2

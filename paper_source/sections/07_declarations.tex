@@ -1,0 +1,22 @@
+\section*{Declarations}
+
+\ifdefined\anon
+\noindent\textbf{Code and data availability.}
+The standalone \Lean{} source (\file{formal/GirardAllOdd.lean}), the zero-float Python verification suite, the integer certificate tables (\file{data/base_tiles.json}, \file{data/chirped_certs.json}), and the build pipeline are included with this submission; public repository links are withheld for review.
+\else
+\noindent\textbf{Funding.}
+The author received no funding for this work.
+
+\smallskip
+\noindent\textbf{Competing interests.}
+The author declares no competing interests.
+
+\smallskip
+\noindent\textbf{Code and data availability.}
+All \Lean{} sources (\file{formal/GirardAllOdd.lean}, \file{formal/CheckAxioms.lean}), zero-float Python verification scripts, exact integer certificate tables (\file{data/base_tiles.json}, \file{data/chirped_certs.json}), figure scripts, and manuscript build scripts are openly available in the companion release archive (\file{run_all.sh} reproduces every verification check, table, and figure from scratch).
+
+\smallskip
+\noindent\textbf{Use of computational and AI tools.}
+Exploratory numerical search for the integer seeds in \file{data/base_tiles.json} and \file{data/chirped_certs.json}, verification code drafting, and \Lean{} tactic assistance used large language models alongside standard numerical libraries.
+Every mathematical claim in this manuscript rests strictly on the explicit proofs presented here, the standalone \Lean{} kernel checks, and the zero-float standard-library Python verifiers, which are independent of the search process.
+\fi

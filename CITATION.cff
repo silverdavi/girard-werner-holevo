@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, certificate data, or formalization, please cite it as below."
+title: "Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of Werner-Holevo channels in every dimension"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "MIT"
+type: software
+authors:
+  - family-names: "Silver"
+    given-names: "David H."
+    affiliation: "Remiza, Poughkeepsie, NY, USA"
+    email: "david@remiza.ai"
+    orcid: "https://orcid.org/0000-0002-3071-304X"
+keywords:
+  - "Werner-Holevo channel"
+  - "mixed-unitary rank"
+  - "orthogonal unitary basis"
+  - "symmetric unitary matrices"
+  - "graph decomposition"
+  - "Krawczyk operator"
+  - "Lean 4"
+abstract: >-
+  Companion zero-float Python verification suite, exact integer certificate tables,
+  standalone Lean 4.36.0 formalization (66 theorems, zero external imports), and
+  manuscript source establishing explicit orthogonal unitary bases of Sym_d(C) for
+  every odd dimension d >= 3 without asymptotic cutoffs, completing the resolution
+  of the conjecture of Girard et al. (Commun. Math. Phys. 2022) for every d >= 1.

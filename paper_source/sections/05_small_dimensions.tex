@@ -1,0 +1,82 @@
+\section{Small odd dimensions \texorpdfstring{\(d \in \{3, 5, 7, 9, 11, 13\}\)}{d in {3, 5, 7, 9, 11, 13}}}
+\label{sec:small-d}
+
+\begin{proposition}[Closed-form basis for \(d = 3\)]\label{prop:d3-basis}
+Let \(\omega = \exp(2\pi i / 3)\), \(a = (-\sqrt{3} + i\sqrt{5})/(4\sqrt{2})\), and \(b = \sqrt{3}/(2\sqrt{2})\).
+Define \(D_1 = \diag(1, \omega, \omega^2)\), \(D_2 = \diag(1, \omega^2, \omega)\), and \(U_k = S_k\bigl(a I_3 + b(J_3 - I_3)\bigr)S_k\), where \(J_3\) is the all-ones matrix and
+\[
+  S_k \in \bigl\{\diag(1, 1, 1),\ \diag(1, -1, -1),\ \diag(-1, 1, -1),\ \diag(-1, -1, 1)\bigr\}.
+\]
+Then \(\{D_1, D_2, U_1, U_2, U_3, U_4\}\) is an orthogonal unitary basis of \(\Sym_3(\CC)\).
+\end{proposition}
+
+\begin{proof}
+All six matrices are symmetric, and \(D_1, D_2\) are orthogonal diagonal unitaries of trace \(0\).
+For each \(U_k\), \(|a|^2 + 2|b|^2 = (3 + 5)/32 + 6/8 = 1\) and \(2\RePart(a\bar{b}) + |b|^2 = -3/8 + 3/8 = 0\), so \(U_k\) is unitary.
+Each \(U_k\) has constant diagonal \(a\), hence \(\Tr(D_j^\dagger U_k) = a\Tr(D_j^\dagger) = 0\).
+For \(k \ne \ell\), two off-diagonal entry pairs carry opposite signs and one pair carries the same sign, giving \(\Tr(U_k^\dagger U_\ell) = 3|a|^2 + 2|b|^2(1 - 1 - 1) = 3/4 - 3/4 = 0\).
+\end{proof}
+
+For \(d \in \{5, 7, 9, 11, 13\}\), we use the chirped-circulant ansatz \citep{Ma2026} and certify exact real solutions without floating-point arithmetic.
+Set \(m = (d + 1)/2\), \(\zeta_d = \exp(2\pi i / d)\), \(D_t = \diag(\zeta_d^{tj})\), and \(Q_r = \diag(\zeta_d^{rj^2})\) for \(0 \le r < m\) and \(0 \le t < d\).
+Given \(m\) even unit-modulus DFT vectors \(y^{(r)} \in (S^1)^d\) with \(y^{(r)}_0 = 1\) and \(y^{(r)}_{-a} = y^{(r)}_a\), let \(x^{(r)} = \mathcal{F}^{-1}(y^{(r)})\) be the inverse discrete Fourier transform and define
+\begin{equation}\label{eq:chirped-matrix}
+  U_{r, t} = D_t Q_r \Circ(x^{(r)}) Q_r D_t \qquad (0 \le r < m,\ 0 \le t < d).
+\end{equation}
+Because \(y^{(r)}\) is even and unimodular, \(\Circ(x^{(r)})\) is symmetric and unitary, so all \(md = d(d+1)/2\) matrices \(U_{r, t}\) are symmetric unitaries.
+The quadratic phase chirp \(Q_r\) decorrelates distinct circulant families so that each cross inner product factors into a sum over differences \(u = j - k\) and a quadratic Gauss sum over sums \(v = j + k\).
+Specifically, since \(d\) is odd, \((j, k) \mapsto (u, v) = (j - k, j + k)\) is a bijection of \(\ZZ_d^2\) with \(2(j^2 + k^2) \equiv u^2 + v^2 \pmod d\), and setting \(\Delta_{rs} = (s - r)(d + 1)/2 \bmod d\) gives
+\[
+  \Tr(U_{r, t}^\dagger U_{s, t'})
+  = \biggl(\sum_{u \in \ZZ_d} \overline{x^{(r)}_u}\, x^{(s)}_u\, \zeta_d^{\Delta_{rs} u^2}\biggr)
+    \biggl(\sum_{v \in \ZZ_d} \zeta_d^{(t' - t) v + \Delta_{rs} v^2}\biggr).
+\]
+When \(r = s\), \(\Delta_{rr} = 0\) and the product equals \(d\,\delta_{t, t'}\).
+When \(r < s\), expanding \(x^{(r)}, x^{(s)}\) in terms of \(y^{(r)}, y^{(s)}\) turns the vanishing of the first factor into \(m(m - 1)\) real bilinear equations in the real and imaginary parts \((u_{r, j}, v_{r, j})\) of \(y^{(r)}_j\) (\(0 \le r < m\), \(1 \le j < m\)).
+Together with the \(m(m - 1)\) unit-circle constraints \(u_{r, j}^2 + v_{r, j}^2 - 1 = 0\), this forms a square real quadratic system \(F(x) = 0\) of \(N = 2m(m - 1) = (d^2 - 1)/2\) equations in \(N\) real unknowns, whose coefficients are explicit integer linear combinations of \(\cos(2\pi k / d)\) and \(\sin(2\pi k / d)\).
+
+\begin{proposition}[Zero-float certification for \(d \in \{5, 7, 9, 11, 13\}\)]\label{prop:small-chirped}
+For each \(d \in \{5, 7, 9, 11, 13\}\), the chirped-circulant system \(F(x) = 0\) has a unique real zero \(x^*\) inside the closed cube \(X / S + [-R/S, R/S]^N\) defined by \file{data/chirped_certs.json} with \(S = 2^{\numSExp}\) and \(R = 2^{\numRExp}\) (radius \(r = 2^{-\numRadNegExp}\)).
+Consequently, \(\Sym_d(\CC)\) admits an orthogonal unitary basis for each \(d \in \{5, 7, 9, 11, 13\}\).
+\end{proposition}
+
+\begin{proof}
+For each \(d \in \{5, 7, 9, 11, 13\}\), the integer certificate in \file{data/chirped_certs.json} is verified in two pure-integer stages by \file{analysis/verify_small_d.py} without floating-point operations or external values of \(\pi\).
+
+First, \emph{exact root isolation of \(\zeta_d\)}.
+The minimal polynomial \(P_d\) of \(2\cos(2\pi/d)\) (degrees \(2, 3, 3, 5, 6\)) satisfies the exact polynomial identity \(z^{\deg P_d} P_d(z + z^{-1}) = \Phi_d(z)\), proved in \file{formal/GirardAllOdd.lean} and re-checked in Python.
+Evaluating \(P_d\) in exact integer arithmetic establishes sign changes across \(\deg P_d\) strictly increasing disjoint rational intervals, ending with \([2 C_1 / S_0, 2(C_1 + 1)/S_0]\) at scale \(S_0 = 2^{\numSZeroExp}\).
+Because \(P_d\) has \(\deg P_d\) distinct real roots, the Intermediate Value Theorem forces its largest root \(2\cos(2\pi/d)\) into the top interval, giving \(\cos(2\pi/d) \in [C_1, C_1 + 1]/S_0\).
+Checking the integer inequalities \(S_1^2 + (C_1 + 1)^2 \le S_0^2 \le (S_1 + \delta)^2 + C_1^2\) (\(\delta \in \{2, 3\}\)) encloses \(\sin(2\pi/d) \in [S_1, S_1 + \delta]/S_0\), and exact integer interval multiplication propagates enclosures for \(\zeta_d^k\) (\(0 \le k < d\)) and every coefficient of \(F\) and \(DF\).
+
+Second, \emph{exact Banach--Krawczyk contraction} \citep{Krawczyk1969}.
+Given the integer center \(X \in \ZZ^N\) and approximate inverse \(B \in \ZZ^{N \times N}\) at scale \(S = 2^{\numSExp}\), define the Newton-like map \(T(x) = x - (B/S) F(x)\) on the closed cube \(\mathcal{B} = \{x \in \RR^N : \|x - X/S\|_\infty \le r\}\) of radius \(r = R/S = 2^{-\numRadNegExp}\).
+Showing that \(T\) contracts distances on \(\mathcal{B}\) by a factor \(\kappa < 1\) and maps \(\mathcal{B}\) strictly inside itself guarantees a unique exact root \(x^* \in \mathcal{B}\) without ever evaluating a floating-point number.
+Since \(F\) is quadratic, each row \(DF_j\) satisfies \(\|DF_j(x) - DF_j(X/S)\|_1 \le r L_j / S_0\) on \(\mathcal{B}\) for an explicit integer upper bound \(L_j\) derived from the coefficient enclosures.
+Because \(B\) has scale \(S\), \(J_{\mathrm{hat}}, dJ\) have scale \(S_0 S\), and \(L_j\) has scale \(S_0\), every row \(i\) satisfies
+\[
+  \sup_{x \in \mathcal{B}} \bigl\| \bigl(I - (B/S) DF(x)\bigr)_{i, \cdot} \bigr\|_1
+  \le \frac{S(\mathrm{res\_id}_i + \mathrm{err\_j}_i) + S R\, \mathrm{err\_lip}_i}{S_0 S^3},
+\]
+where \(\mathrm{err\_lip}_i = \sum_{j=1}^N |B_{ij}| L_j\) carries scale \(S S_0\), so the second-order Hessian remainder contributes the factor \(S R\, \mathrm{err\_lip}_i\) at scale \(S_0 S^3\).
+Let \(\eta = \eta_{\mathrm{num}} / (S_0 S^3)\) bound \(\|(B/S) F(X/S)\|_\infty\) and \(\kappa = \kappa_{\mathrm{num}} / (S_0 S^3)\) be the maximum over \(i\) of the contraction bound above.
+All \(\numChirpedCount\) dimensions satisfy the \(\numSafetyFactor\)-fold integer inequalities \(\numSafetyFactor\,\kappa_{\mathrm{num}} < S_0 S^3\) and \(\numSafetyFactor(S \eta_{\mathrm{num}} + R \kappa_{\mathrm{num}}) < R S_0 S^3\) (\cref{tab:small-d-krawczyk,fig:krawczyk-margins}).
+In particular \(\kappa \le 2^{-\numWorstKappaNegExp} < 1\) and \(\eta + \kappa r < r\) with inclusion margin \(M = r / (\eta + \kappa r) \ge \numWorstMargin\) (\(2^{\numWorstMarginLogTwo}\) at \(d = \numWorstMarginD\)).
+By the mean value inequality and the Banach Fixed-Point Theorem, \(T\) maps \(\mathcal{B}\) into itself as a strict contraction and has a unique fixed point \(x^* \in \mathcal{B}\).
+Because \(\|I - (B/S) DF(x^*)\|_\infty \le \kappa < 1\), \((B/S) DF(x^*)\) and hence \(B/S\) are invertible, so \(T(x^*) = x^*\) implies \(F(x^*) = 0\).
+\end{proof}
+
+\input{tables/tab_small_d_krawczyk}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig3_krawczyk_margins}
+  \caption{\textbf{All \(\numChirpedCount\) chirped-circulant certificates contract with \(\kappa \le 2^{-\numWorstKappaNegExp}\) and inclusion margin at least \(\numWorstMargin\).}
+  \textbf{a}, Proved upper bounds on the contraction constant \(\kappa\) over the radius-\(2^{-\numRadNegExp}\) cube for each \(d \in \{5, 7, 9, 11, 13\}\) (system size \(N = (d^2 - 1)/2\)), computed in exact integer arithmetic with the full second-order Hessian remainder \(S R\,\mathrm{err\_lip}\).
+  Markers plot the exact proved upper bounds (from \(1/\numChirpedInvKapFive\) at \(d = 5\) to \(1/\numChirpedInvKapThirteen\) at \(d = 13\)), while annotations state the corresponding rounded power-of-two upper bounds \(\le 2^{-k}\).
+  \textbf{b}, Proved lower bounds on the self-map inclusion margin \(M = r / (\eta + \kappa r)\).
+  Dotted lines mark the theoretical validity limits (\(\kappa = 1\), \(M = 1\)), and dashed lines mark the verifier's \(\numSafetyFactor\)-fold threshold (\(\kappa = 10^{-2}\), \(M = \numSafetyFactor\)); all points are deterministic proved bounds from \file{data/metrics.json} with no sampling error.}
+  \label{fig:krawczyk-margins}
+\end{figure}
+
+Combining \cref{thm:all-odd-ge-15,prop:d3-basis,prop:small-chirped} proves \cref{thm:main-all-odd}.

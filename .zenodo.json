@@ -1,0 +1,24 @@
+{
+  "title": "Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of Werner-Holevo channels in every dimension",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "Self-contained verification archive, exact integer certificates, standalone Lean 4.36.0 formalization (66 theorems, zero Mathlib imports), and manuscript source proving that Sym_d(C) admits an explicit Hilbert-Schmidt orthogonal unitary basis for every odd dimension d >= 3 with zero asymptotic cutoff, completing the mixed-unitary rank determination of the symmetric Werner-Holevo channel for every dimension d >= 1. Running ./run_all.sh reproduces all AST audits, 36 tamper rejections, exact block/tile/schedule checks through d = 1001, full cyclotomic matrix checks for d in {15, 17, 19, 21}, zero-float Krawczyk certifications for d in {5, 7, 9, 11, 13}, Lean 4.36.0 kernel verification, tables, figures, and manuscript compilation.",
+  "creators": [
+    {
+      "name": "Silver, David H.",
+      "orcid": "0000-0002-3071-304X",
+      "affiliation": "Remiza, Poughkeepsie, NY, USA"
+    }
+  ],
+  "keywords": [
+    "Werner-Holevo channel",
+    "mixed-unitary rank",
+    "orthogonal unitary basis",
+    "symmetric unitary matrices",
+    "graph decomposition",
+    "Krawczyk verification",
+    "Lean 4"
+  ]
+}

@@ -1,0 +1,76 @@
+\section{Round engine and blown-up cycle blocks}
+\label{sec:blocks}
+
+Identify the \(d(d+1)/2\) unordered vertex pairs \(\{j, k\} \subseteq \{0, \dots, d-1\}\) with the independent coordinates of \(\Sym_d(\CC)\), treating diagonal entries \(j = k\) as loops that contribute \(2\) to vertex degree and off-diagonal entries \(j \ne k\) as edges contributing \(1\) to each endpoint.
+A \emph{round} on \(d\) vertices is a spanning graph \(G\) of weighted degree \(4\) at every vertex, equipped with a symmetric unitary matrix \(U \in \Sym_d(\CC)\) supported on \(G\) whose nonzero entries have modulus \(1/\sqrt{2}\) on the diagonal and \(1/2\) off the diagonal.
+Multiplying one base matrix \(U\) on both sides by diagonal phase matrices generates \(2d\) mutually orthogonal symmetric unitaries on the same support \(G\), provided the vertex labels pair every Fourier frequency with an opposite-phase twin.
+
+\begin{proposition}[Diagonal-congruence round engine]\label{prop:round-engine}
+Let \((G, U)\) be a round on \(d\) vertices, and assign vertex integers \(a_j \in \ZZ\) and \(b_j \in \{0, 1, 2, 3\}\) for \(0 \le j < d\).
+For each supported unordered pair \(\{j, k\} \in E(G)\), set
+\[
+  f_{jk} = \frac{a_j + a_k}{2}, \qquad h_{jk} = (b_j + b_k) \bmod 4.
+\]
+Suppose that every frequency \(f \in \{0, \dots, d-1\}\) occurs on exactly two supported coordinates of \(G\), and that the two coordinates sharing each frequency \(f\) have \(h\)-values differing by \(2 \pmod 4\).
+Define diagonal unitaries \(D_{t, s}(j, j) = \exp(\pi i t a_j / d)\, i^{s b_j}\) and symmetric matrices \(U_{t, s} = D_{t, s} U D_{t, s}\) for \(0 \le t < d\) and \(s \in \{0, 1\}\).
+Then \(\{U_{t, s} : 0 \le t < d,\ s \in \{0, 1\}\}\) is a Hilbert--Schmidt orthogonal family of \(2d\) symmetric unitary matrices supported on \(G\).
+\end{proposition}
+
+\begin{proof}
+Each \(D_{t, s}\) is diagonal and unitary, so \(U_{t, s}^{\mathsf T} = D_{t, s} U^{\mathsf T} D_{t, s} = U_{t, s}\) and \(U_{t, s}^\dagger U_{t, s} = I_d\).
+Entry \((j, k)\) of \(U_{t, s}\) equals \(U_{jk}\, \zeta_d^{t f_{jk}}\, i^{s h_{jk}}\), where \(\zeta_d = \exp(2\pi i / d)\).
+Each supported coordinate \(\{j, k\}\) contributes weight \(|U_{jj}|^2 = 1/2\) when \(j = k\) and \(|U_{jk}|^2 + |U_{kj}|^2 = 1/4 + 1/4 = 1/2\) when \(j \ne k\).
+Grouping the Hilbert--Schmidt inner product by frequency \(f \in \{0, \dots, d-1\}\), let \(h_1(f), h_2(f)\) be the two phase tags at frequency \(f\), so \(i^{(s' - s)(h_2(f) - h_1(f))} = (-1)^{s' - s}\).
+Then
+\[
+  \Tr(U_{t, s}^\dagger U_{t', s'})
+  = \frac{1}{2} \sum_{f=0}^{d-1} \zeta_d^{(t' - t) f}\, i^{(s' - s) h_1(f)} \bigl(1 + (-1)^{s' - s}\bigr).
+\]
+If \(s' \ne s\), every term vanishes because \(1 + (-1) = 0\).
+If \(s' = s\), the factor reduces to \(\sum_{f=0}^{d-1} \zeta_d^{(t' - t) f} = d\,\delta_{t, t'}\).
+\end{proof}
+
+Matrices supported on disjoint coordinate sets are automatically Hilbert--Schmidt orthogonal.
+For \(d = 4r - 1\), partitioning all \(d\) loops and all \(\binom{d}{2}\) edges of \(K_d\) into \(r\) rounds produces \(2dr = d(d+1)/2\) orthogonal symmetric unitaries.
+For \(d = 4r + 1\), partitioning all \(\binom{d}{2}\) edges of \(K_d\) into \(r\) loop-free rounds and adjoining the \(d\) diagonal Fourier matrices \(\diag(1, \zeta_d^t, \dots, \zeta_d^{t(d-1)})\) (\(0 \le t < d\)) produces \(2dr + d = d(d+1)/2\) orthogonal symmetric unitaries.
+
+Each round matrix \(U\) is assembled as a direct sum of four explicit symmetric unitary block types: three small blocks \(B_3, B_4, B_5\) and one infinite family of blown-up cycles \(C_m[2K_1]\).
+\begin{itemize}
+  \item \textbf{Block \(B_3\)} (\(K_3\) with \(3\) loops, order \(3\)): diagonal entries \((-1 + \sqrt{-7})/4\) and off-diagonal entries \(1/2\).
+  Direct multiplication verifies \(|(-1 + \sqrt{-7})/4|^2 + 2(1/4) = 1/2 + 1/2 = 1\) and \(2\RePart((-1+\sqrt{-7})/8) + 1/4 = 0\).
+  \item \textbf{Block \(B_4\)} (\(C_4\) with \(4\) loops, order \(4\)): \(U = (\sqrt{2}\, I_4 + i S)/2\), where \(S\) is the signed adjacency matrix of the \(4\)-cycle \(0{-}1{-}2{-}3{-}0\) with edge \(\{0, 3\}\) negated and the other three edges \(+1\).
+  Since \(S\) is real symmetric with \(S^2 = 2 I_4\), \(U\) is complex symmetric and \(U^\dagger U = (2 I_4 + S^2)/4 = I_4\).
+  \item \textbf{Block \(B_5\)} (\(K_5\), loop-free, order \(5\)): zero diagonal, entries \(1/2\) on edges incident to vertex \(0\) and on edges \(\{1, 2\}, \{3, 4\}\), entries \(\omega/2\) on \(\{1, 3\}, \{2, 4\}\), and \(\omega^2/2\) on \(\{1, 4\}, \{2, 3\}\), where \(\omega = \exp(2\pi i / 3)\).
+  Every row norm squared is \(4(1/4) = 1\), and every distinct row pair has inner product \((1 + \omega + \omega^2)/4 = 0\).
+\end{itemize}
+
+\begin{proposition}[{Blown-up cycle block \(C_m[2K_1]\)}]\label{prop:blown-up-cycle}
+For every integer \(m \ge 3\), partition \(2m\) vertices into cyclic parts \(P_0, \dots, P_{m-1}\) of size \(2\), with all four edges of \(K_{2,2}\) between \(P_p\) and \(P_{p+1 \bmod m}\) and no other edges or loops.
+Place the rank-one \(2 \times 2\) matrix \(A = \frac{1}{2} u v^{\mathsf T}\) on each directed link \((P_p, P_{p+1 \bmod m})\) and \(A^{\mathsf T}\) on \((P_{p+1 \bmod m}, P_p)\), where \(u = (1, 1)^{\mathsf T}\) and \(v = (1, -1)^{\mathsf T}\).
+Then the resulting \(2m \times 2m\) matrix \(U\) is real symmetric, unitary (\(U^2 = I_{2m}\)), loop-free, and supported on \(C_m[2K_1]\) with every nonzero entry in \(\{\pm 1/2\}\).
+\end{proposition}
+
+\begin{proof}
+Because \(m \ge 3\), the directed links \((P_p, P_{p+1})\) and \((P_{p+1}, P_p)\) are distinct from every other link, so \(C_m[2K_1]\) is simple and \(4\)-regular, and placing \(A^{\mathsf T}\) opposite \(A\) makes \(U^{\mathsf T} = U\).
+Because \(u = (1, 1)^{\mathsf T}\) and \(v = (1, -1)^{\mathsf T}\) are orthogonal, \(A = \frac{1}{2} u v^{\mathsf T}\) maps \(v\) to \(u\) and annihilates \(u\), so consecutive steps in the same direction around the cycle vanish (\(A^2 = (A^{\mathsf T})^2 = 0\)) while back-and-forth steps sum to the identity.
+Explicitly, \(A\) has entries \(\pm 1/2\) and \(u u^{\mathsf T} + v v^{\mathsf T} = 2 I_2\), so every diagonal \(2 \times 2\) block of \(U^2\) equals
+\[
+  A^{\mathsf T} A + A A^{\mathsf T} = \frac{1}{4} v (u^{\mathsf T} u) v^{\mathsf T} + \frac{1}{4} u (v^{\mathsf T} v) u^{\mathsf T} = \frac{1}{2}(v v^{\mathsf T} + u u^{\mathsf T}) = I_2.
+\]
+Off-diagonal \(2 \times 2\) blocks of \(U^2\) count length-\(2\) walks on the cycle \(C_m\).
+For \(m = 3\), \(p + 2 \equiv p - 1 \pmod 3\), so the unique length-\(2\) walk from \(P_p\) to \(P_{p+1}\) traverses two backward steps giving \((A^{\mathsf T})^2 = 0\), while the length-\(2\) walk to \(P_{p-1}\) gives \(A^2 = 0\).
+For \(m = 4\), \(p + 2 \equiv p - 2 \pmod 4\), so the opposite block receives both length-\(2\) walks and equals \(A^2 + (A^{\mathsf T})^2 = 0\), while distance-\(1\) blocks have no length-\(2\) walks.
+For \(m \ge 5\), distance-\(2\) blocks equal \(A^2 = 0\) or \((A^{\mathsf T})^2 = 0\), and all remaining blocks have no length-\(2\) walks.
+Hence \(U^2 = I_{2m}\).
+\end{proof}
+
+\Cref{fig:block-and-splicing}a illustrates the blown-up cycle block for \(m = 4\).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_block_and_splicing}
+  \caption{\textbf{Blown-up cycle blocks \(C_m[2K_1]\) satisfy \(U^2 = I_{2m}\) and extend by local cycle splicing.}
+  \textbf{a}, The \(8 \times 8\) block \(C_4[2K_1]\) with four vertex pairs \(P_0, \dots, P_3\), \(K_{2,2}\) links (blue), and rank-one directed blocks \(A = \frac{1}{2} u v^{\mathsf T}\) (terracotta) satisfying \(A^{\mathsf T} A + A A^{\mathsf T} = I_2\) and \(A^2 = (A^{\mathsf T})^2 = 0\).
+  \textbf{b}, Lemma~A (\(+2\)-part splicing, shown for \(\Delta = 1\)) replaces edge \((P, Q)\) by \(P \to Q_1 \to Q_2 \to Q\), reproducing the four replaced tags on \((P, Q_1)\) (blue) and adding four fresh opposite-phase frequency pairs at \(f = s, s+1, s+2, s+3\) on \((Q_1, Q_2) \cup (Q_2, Q)\) (terracotta).}
+  \label{fig:block-and-splicing}
+\end{figure}

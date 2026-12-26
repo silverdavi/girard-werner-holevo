@@ -1,0 +1,47 @@
+% macros.tex: mathematical notation, layout parameters, and theorem environments.
+% All measured numbers are generated into numbers.tex from data/metrics.json.
+
+\newcommand{\PH}[1]{\textcolor{red!70!black}{[#1]}}
+
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\sisetup{group-separator={,}, group-minimum-digits=5, detect-all}
+
+% Break file paths and Lean identifiers only at path/word separators, never mid-word or before extensions
+\def\UrlBreaks{\do\/\do\_\do\-}
+
+% Number systems and linear-algebra operators
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Circ}{Circ}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rev}{rev}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+
+% Software and path formatting
+\newcommand{\Lean}{Lean~4.36.0}
+\renewcommand{\UrlFont}{\ttfamily\upshape}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}

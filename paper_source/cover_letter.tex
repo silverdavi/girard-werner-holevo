@@ -1,0 +1,73 @@
+% One-page persuasion cover letter for Communications in Mathematical Physics.
+% Numbers come directly from numbers.tex (generated from data/metrics.json).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[top=0.78in,bottom=0.68in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{241E18}
+\definecolor{rule}{HTML}{B9AC97}
+\color{ink}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\linespread{1.04}
+\input{numbers}
+
+\begin{document}
+
+{\raggedright
+ {\large\textbf{David H. Silver}}\\[1pt]
+ {\small Remiza \,\textperiodcentered\, Poughkeepsie, NY, USA}\\[1pt]
+ {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}\par}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{6pt}
+
+{\raggedleft \today\par}
+
+\smallskip
+Dear Editors,
+
+I submit for consideration in \textit{Communications in Mathematical Physics} the article
+\textbf{``Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of Werner--Holevo channels in every dimension.''}
+
+Does the symmetric Werner--Holevo channel in every dimension \(d \ge 1\) have mixed-unitary rank equal to its Choi rank \(d(d+1)/2\)?
+Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous posed this conjecture in this journal in 2022 after proving it for all even \(d\) and for \(d = 3\).
+
+\begin{wrapfigure}{r}{0.46\textwidth}
+  \vspace{-0.5em}
+  \centering
+  \includegraphics[width=0.46\textwidth]{../figures/fig1_cover.pdf}
+  \vspace{-1.1em}
+  \footnotesize\itshape
+  \par Partition of all odd dimensions \(d \ge 1\) across closed forms, \(\numChirpedCount\) Krawczyk boxes, \(\numFiniteExceptions\) finite schedules, and \(\numInfiniteClasses\) infinite classes.
+  \vspace{-0.7em}
+\end{wrapfigure}
+
+The manuscript proves the conjecture for every odd dimension \(d \ge 3\), completing the determination of the mixed-unitary rank of the symmetric Werner--Holevo channel for every integer \(d \ge 1\).
+Every odd \(d \ge \numSchedMin\) is constructed explicitly in closed form by blowing up cyclic two-layer quotient decompositions into small unitary blocks and blown-up cycles \(C_m[2K_1]\), phase-labeled by \(\numBaseTiles\) finite integer base tiles and two algebraic cycle-splicing lemmas with no asymptotic cutoff and no appeal to external graph-decomposition existence theorems.
+
+\textbf{First}, \(\numInfiniteClasses\) cyclic two-layer quotient classes modulo \(8\) and \(\numFiniteExceptions\) finite schedules cover every odd \(d \ge \numSchedMin\) directly.
+\textbf{Second}, the small odd cases use an explicit \(\numDThreeBasis\)-matrix basis over \(\mathbb{Q}(\omega, \sqrt{2}, \sqrt{3}, \sqrt{-5})\) at \(d = 3\) and zero-float integer root isolation with Banach--Krawczyk contraction at \(d \in \{5, 7, 9, 11, 13\}\), proving contraction constant \(\kappa \le 2^{-\numWorstKappaNegExp}\) and inclusion margin at least \(\numWorstMargin\) (\(2^{\numWorstMarginLogTwo}\)).
+\textbf{Third}, a standalone Lean~4.36.0 development (\(\numLeanTheorems\) theorems, zero external imports) checks the graceful path specifications, base tiles, local splicing identities, finite schedules, and branch coverage, while \(\numAuditScripts\) zero-float standard-library Python scripts verify all \(\numSchedCount\) schedules through \(d = \numSchedMax\), full cyclotomic matrices for \(d \in \{15, 17, 19, 21\}\), and \(\numTamperRejections\) negative tamper tests.
+
+The conjecture originated in \textit{Communications in Mathematical Physics}, and its proof links quantum channel theory with symmetric unitary block designs and explicit graph decompositions.
+
+The manuscript is original, is not under consideration elsewhere, and has no related manuscript under review.
+I am its sole author and corresponding author.
+I received no funding for this work, and I declare no competing interests.
+
+\vspace{0.1em}
+Sincerely,
+
+\vspace{0.5em}
+{\textbf{David H. Silver}}\\[1pt]
+{\small Remiza, Poughkeepsie, NY, USA \,\textperiodcentered\, \texttt{david@remiza.ai}}
+
+\end{document}

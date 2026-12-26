@@ -1,0 +1,77 @@
+\section{Base tiles and cycle-splicing lemmas}
+\label{sec:tiles}
+
+Let \(H = H_1 \oplus \dots \oplus H_k\) be a direct sum of blocks from \(\{B_3, B_4, B_5, C_m[2K_1]\}\) on \(s\) total vertices, equipped with integer labels \((a_j, b_j) \in \ZZ \times \{0, 1, 2, 3\}\).
+We call this labeled graph a \emph{valid tile of size \(s\)} if its multiset of coordinate tags \(\{((a_j + a_k)/2,\ (b_j + b_k) \bmod 4) : \{j, k\} \in E(H)\}\) consists of integer frequencies in \(\{0, \dots, s-1\}\), with each frequency \(f \in \{0, \dots, s-1\}\) appearing twice with \(h\)-values differing by \(2 \pmod 4\).
+By \cref{prop:round-engine}, any valid tile of size \(d\) equips a round of that block shape with \(2d\) orthogonal symmetric unitaries.
+
+If \(T_1\) and \(T_2\) are valid tiles of sizes \(s_1\) and \(s_2\), replacing \(a_j\) by \(a_j + s_1\) on every vertex of \(T_2\) shifts every coordinate frequency of \(T_2\) by \(s_1\) without changing any phase sum \(b_j + b_k \pmod 4\).
+Concatenating \(T_1\) with the shifted \(T_2\) therefore yields a valid tile of size \(s_1 + s_2\).
+
+The \(\numBaseTiles\) finite integer base tiles below (stored verbatim in \file{data/base_tiles.json} and checked by \file{decide} in \file{formal/GirardAllOdd.lean}) generate every round shape needed for all odd \(d \ge \numSchedMin\):
+\begin{enumerate}
+  \item \file{T_8} (size \(8\)): \(C_4[2K_1]\).
+  \item \file{B4B5C3} (size \(15\)): \(B_4 \oplus B_5 \oplus C_3[2K_1]\), with \(C_3\) parts \(P_0\) having \(a = [15, 15]\), \(b = [3, 1]\) and \(P_1\) having \(a = [11, 13]\).
+  \item \file{B3C4C4} (size \(19\)): \(B_3 \oplus C_4[2K_1] \oplus C_4[2K_1]\).
+  \item \file{B3C3C3} (size \(15\)): \(B_3 \oplus C_3[2K_1] \oplus C_3[2K_1]\), whose two \(C_3\) blocks have \(P_0\) labels \(a = [11, 13]\) (gap \(2\)) and \(a = [8, 12]\) (gap \(4\)).
+  \item \file{B3C5C5} (size \(23\)): \(B_3 \oplus C_5[2K_1] \oplus C_5[2K_1]\).
+  \item \file{B5C6} (size \(17\)): \(B_5 \oplus C_6[2K_1]\), with \(C_6\) part \(P_0\) having \(a = [-13, -11]\) (gap \(2\)).
+  \item \file{B5C4C4} (size \(21\)): \(B_5 \oplus C_4[2K_1] \oplus C_4[2K_1]\).
+\end{enumerate}
+
+Inserting two or four new vertex pairs into an edge of a blown-up cycle lets one finite base tile label infinitely many cycle lengths while reproducing every replaced frequency tag and appending fresh opposite-phase pairs at the top of the spectrum.
+
+\begin{lemma}[Lemma A: \(+2\)-part cycle splicing]\label{lem:splice2}
+Suppose a valid tile of size \(s\) contains a block \(C_m[2K_1]\) with adjacent parts \((P, Q)\) satisfying \(a(P) = [y, y]\), \(b(P) = [c, (c + 2) \bmod 4]\), \(a(Q) = [x, x + 2\Delta]\) with \(\Delta \in \{1, 2\}\), and \(b(Q) = [d_0, d_1]\).
+Insert two parts \(Q_1, Q_2\) between \(P\) and \(Q\) with
+\[
+  a(Q_1) = [x, x + 2\Delta], \qquad b(Q_1) = [(d_0 + 2) \bmod 4,\ (d_1 + 2) \bmod 4],
+\]
+\[
+  a(Q_2) = \begin{cases}
+    [2s - x,\ 2s + 4 - x] & (\Delta = 1), \\
+    [2s - x,\ 2s + 2 - x] & (\Delta = 2),
+  \end{cases}
+  \qquad b(Q_2) = [0, 0].
+\]
+Then the resulting labeling is a valid tile of size \(s + 4\) containing \(C_{m+2}[2K_1]\), and the new adjacent pair \((P, Q_1)\) again satisfies the hypothesis of the lemma.
+\end{lemma}
+
+\begin{proof}
+Because \(b(P) = [c, (c + 2) \bmod 4]\) is invariant under adding \(2 \pmod 4\), shifting \(b(Q_1) \equiv b(Q) + (2, 2) \pmod 4\) preserves the multiset of four tags on the link \((P, Q_1)\) identically with the replaced link \((P, Q)\).
+In the two newly created links \((Q_1, Q_2)\) and \((Q_2, Q)\), the vertex \(a\)-values of \(Q_1\) and \(Q\) coincide, while their \(b\)-values differ by \(2 \pmod 4\).
+For \(\Delta = 1\), the four pairwise averages between \(\{x, x+2\}\) and \(\{2s - x, 2s + 4 - x\}\) are \(s, s+1, s+2, s+3\); for \(\Delta = 2\), the four pairwise averages between \(\{x, x+4\}\) and \(\{2s - x, 2s + 2 - x\}\) are again \(s, s+1, s+2, s+3\).
+Because \(b(Q_2) = [0, 0]\), each frequency \(f \in \{s, s+1, s+2, s+3\}\) occurs once in \((Q_1, Q_2)\) and once in \((Q_2, Q)\) with phase tags differing by \(2 \pmod 4\).
+Iterating at \((P, Q_1)\) yields \(C_{m + 2k}[2K_1]\) for every \(k \ge 0\).
+\end{proof}
+
+\begin{lemma}[Lemma B: \(+4\)-part unconditional cycle splicing]\label{lem:splice4}
+Suppose a valid tile of size \(s\) contains a block \(C_m[2K_1]\) with a part \(Q\) having \(a(Q) = [q, q + 2\Delta]\) (\(\Delta \in \{1, 2\}\)) and arbitrary \(b(Q) = [d_0, d_1]\), with no constraint on its predecessor \(P\).
+Insert four parts \(Q_1, Q_2, Q_3, Q_4\) immediately before \(Q\) with \(Q_1 = Q\) identically, \(b(Q_2) = b(Q_4) = [0, 2]\), \(b(Q_3) = [0, 0]\), \(a(Q_2) = [2s - q, 2s - q]\), and
+\[
+  (\Delta = 1):\quad a(Q_3) = [q + 8,\ q + 10],\quad a(Q_4) = [2s + 4 - q,\ 2s + 4 - q],
+\]
+\[
+  (\Delta = 2):\quad a(Q_3) = [q + 8,\ q + 12],\quad a(Q_4) = [2s + 2 - q,\ 2s + 2 - q].
+\]
+Then the resulting labeling is a valid tile of size \(s + 8\) containing \(C_{m+4}[2K_1]\), and the newly created adjacent pair \((Q_2, Q_3)\) satisfies \cref{lem:splice2}.
+\end{lemma}
+
+\begin{proof}
+Since \(Q_1 = Q\) verbatim, the link \((P, Q_1)\) reproduces the replaced link \((P, Q)\) tag for tag.
+On each of the four new links \((Q_1, Q_2), (Q_2, Q_3), (Q_3, Q_4), (Q_4, Q)\), one endpoint part has equal \(a\)-labels and opposite \(b\)-labels \([0, 2]\), while the other has \(a\)-gap \(2\Delta\).
+Each link therefore produces two distinct frequencies, each appearing twice with opposite phases modulo \(4\).
+For \(\Delta = 1\), the four links supply \(\{s, s+1\}\), \(\{s+4, s+5\}\), \(\{s+6, s+7\}\), and \(\{s+2, s+3\}\), partitioning \(\{s, \dots, s+7\}\).
+For \(\Delta = 2\), the four links supply \(\{s, s+2\}\), \(\{s+4, s+6\}\), \(\{s+5, s+7\}\), and \(\{s+1, s+3\}\), again partitioning \(\{s, \dots, s+7\}\).
+The pair \((Q_2, Q_3)\) has \(a(Q_2) = [2s - q, 2s - q]\), \(b(Q_2) = [0, 2]\), and \(a(Q_3)\) of gap \(2\Delta\), satisfying \cref{lem:splice2}.
+\end{proof}
+
+\Cref{fig:block-and-splicing}b shows Lemma~A.
+Combining \cref{lem:splice2,lem:splice4} with tile concatenation yields valid tiles for every round shape appearing in \cref{sec:schedules}:
+\begin{itemize}
+  \item \(B_4 \oplus B_5 \oplus C_{2k+1}[2K_1]\) for all \(k \ge 1\), from \file{B4B5C3} by iterated \cref{lem:splice2} at \((P_0, P_1)\);
+  \item \(B_5 \oplus C_{2k}[2K_1]\) for \(2k = 6\) and all even \(2k \ge 10\), from \file{B5C6} by \cref{lem:splice4} at \(P_0\) followed by iterated \cref{lem:splice2};
+  \item \(B_3 \oplus C_m[2K_1] \oplus C_m[2K_1]\) for \(m = 3\) and all odd \(m \ge 7\), from \file{B3C3C3} by applying \cref{lem:splice4} and iterated \cref{lem:splice2} to both cycles, plus \(m = 5\) from \file{B3C5C5};
+  \item \(B_3 \oplus q\, C_4[2K_1]\) for all \(q \ge 2\) (\file{B3C4C4} concatenated with \(q - 2\) copies of \file{T_8});
+  \item \(B_5 \oplus t\, C_4[2K_1]\) for all \(t \ge 2\) (\file{B5C4C4} concatenated with \(t - 2\) copies of \file{T_8}).
+\end{itemize}

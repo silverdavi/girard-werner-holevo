@@ -1,0 +1,57 @@
+% Thin manuscript driver. Notation is in macros.tex, generated numbers in numbers.tex,
+% generated booktabs tables in tables/, and modular prose in sections/.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\ifdefined\anon
+  \usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdfauthor={},pdftitle={},pdfcreator={},pdfproducer={}]{hyperref}
+\else
+  \usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdfauthor={David H. Silver}]{hyperref}
+\fi
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\input{macros}
+\input{numbers}
+
+\title{Explicit orthogonal unitary bases of symmetric matrices and the mixed-unitary rank of Werner--Holevo channels in every dimension}
+
+\ifdefined\anon
+  \author{}
+\else
+  \author{David H. Silver \\[3pt]
+    {\normalsize Remiza, Poughkeepsie, NY, USA} \\[1pt]
+    {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_round_engine_blocks}
+\input{sections/03_tiles_and_splicing}
+\input{sections/04_quotient_schedules}
+\input{sections/05_small_dimensions}
+\input{sections/06_verification_scope}
+\input{sections/07_declarations}
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}

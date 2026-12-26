@@ -1,0 +1,33 @@
+\section{Verification and formalization boundary}
+\label{sec:verification}
+
+The release archive accompanies this manuscript with a single driver script (\file{run_all.sh}) that runs the entire Python and \Lean{} verification suite from scratch using only the Python standard library and core \Lean{} with zero external dependencies.
+
+\paragraph{Static audit and tamper suite.}
+The audit script \file{analysis/audit.py} parses the abstract syntax trees of all \(\numAuditScripts\) verification scripts (\file{verify_blocks_and_tiles.py}, \file{verify_small_d.py}, \file{verify_schedules.py}, \file{tamper.py}, and \file{audit.py}), rejecting floating-point or complex literals, true division, negative or non-constant exponents (including augmented power assignments), dynamic code execution, and non-stdlib imports.
+It validates itself against \(\numAstControls\) negative AST controls, enforces strict integer-only JSON parsing of \file{data/base_tiles.json} and \file{data/chirped_certs.json}, and cross-checks all \(\numBaseTileBlocks\) blocks across the \(\numBaseTiles\) base tiles (kind, cycle length, and \((a, b)\) labels) verbatim between JSON and \file{formal/GirardAllOdd.lean}.
+The negative tamper suite \file{analysis/tamper.py} injects \(\numTamperRejections\) corruptions and confirms that every one is rejected fail-closed: \(14\) base-tile frequency and phase edits, \(3\) block entry flips (\(B_3, B_5, C_5\)), \(1\) sign flip in the \(d = 3\) basis, \(15\) chirped-certificate corruptions across \(d \in \{5, 7, 9, 11, 13\}\), \(1\) radius-inflation tamper (\(r = 2^{-5}\) at \(d = 5\), where the true contraction constant exceeds \(1\) and is caught by the Hessian term \(S R\,\mathrm{err\_lip}\)), and \(2\) vertex swaps in explicit schedules (\(d = 17, 31\)).
+
+\paragraph{Concrete schedule and matrix checks.}
+The script \file{analysis/verify_blocks_and_tiles.py} checks exact unitarity, symmetry, weighted degree, and entry moduli for \(B_3, B_4, B_5\) and \(C_3[2K_1], \dots, C_{\numCycleBlockMax}[2K_1]\) over \(\ZZ[\sqrt{2}, \sqrt{-3}, \sqrt{-7}, i]\), along with all \(\numBaseTiles\) base tiles and concrete spliced and concatenated families.
+\file{analysis/verify_schedules.py} constructs and verifies the full \(d\)-vertex edge/loop partition and exact \((a_j, b_j)\) labels for all \(\numSchedCount\) consecutive odd dimensions \(d = \numSchedMin, \dots, \numSchedMax\) (totaling \(\numOddVerifiedTotal\) consecutive odd dimensions \(3 \le d \le \numSchedMax\) together with \file{verify_small_d.py}).
+It also materializes every matrix entry in exact cyclotomic arithmetic modulo \(\Phi_d(X)\) for one representative of every odd residue class modulo \(8\), checking all row and pairwise Hilbert--Schmidt inner products:
+\begin{itemize}
+  \item \(d = 15\): \(\numMatBasisFifteen\) symmetric unitaries, \(\numMatRowsFifteen\) row inner products, and \(\numMatPairsFifteen\) matrix inner products;
+  \item \(d = 17\): \(\numMatBasisSeventeen\) symmetric unitaries, \(\numMatRowsSeventeen\) row inner products, and \(\numMatPairsSeventeen\) matrix inner products;
+  \item \(d = 19\): \(\numMatBasisNineteen\) symmetric unitaries, \(\numMatRowsNineteen\) row inner products, and \(\numMatPairsNineteen\) matrix inner products;
+  \item \(d = 21\): \(\numMatBasisTwentyOne\) symmetric unitaries, \(\numMatRowsTwentyOne\) row inner products, and \(\numMatPairsTwentyOne\) matrix inner products.
+\end{itemize}
+
+\paragraph{Scope of the \Lean{} formalization.}
+\input{tables/tab_verification_scope}
+\file{formal/GirardAllOdd.lean} compiles under \Lean{} (\texttt{lean -j 1 -M 4096}) with zero imports (no Mathlib), zero errors, zero warnings, and zero banned tokens (\file{sorry}, \file{axiom}, \file{admit}, \file{native_decide}, \file{unsafe}, \file{partial}, \file{extern}, \file{opaque}, \file{Rat}, \file{Float}).
+\file{formal/CheckAxioms.lean} checks all \(\numLeanTheorems\) theorems and confirms that \(\numLeanZeroAxiom\) depend on no axioms while the rest depend only on subsets of the standard axioms \file{propext}, \file{Classical.choice}, and \file{Quot.sound}.
+
+\Cref{tab:verification-scope} separates what the \Lean{} kernel proves from what is proved in prose and checked in zero-float Python.
+The \Lean{} file does not formalize complex \(d \times d\) matrix spaces over \(\CC\) or Werner--Holevo channels directly.
+Within \Lean{}, the strongest universal results are the full inductive specifications \file{walecki_spec}, \file{pathP_spec} (all \(q \ge 3\)), \file{pathQ_spec} (all \(q \ge 5\)), \file{zigzag_equal_cross_diffs}, and \file{zigzag_unequal_cross_diffs}; kernel-decided verification of all \(\numBaseTiles\) base tiles and all \(\numFiniteExceptions\) finite schedules; universal local tag identities for Lemmas~A and~B; the scalar round-engine, block, \(d = 3\), and cyclotomic identities; and the exhaustive branch classification \file{all_odd_d_ge_3_covered}.
+The theorems \file{class1_orbits} through \file{class4_orbits} formalize the modular index-set decompositions, \(B_4/B_5\) cross-differences, and cycle-length arithmetic rather than cycle-gluing graph bijections inside \Lean{}.
+Cycle gluing, quotient edge-orbit bijections on \(K_N\), list-level splicing induction, matrix assembly over \(\CC\), and the zero-float Krawczyk certifications for \(d \in \{5, 7, 9, 11, 13\}\) are proved in \cref{sec:blocks,sec:tiles,sec:schedules,sec:small-d} and verified computationally in Python.
+
+\FloatBarrier

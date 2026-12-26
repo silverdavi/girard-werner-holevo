@@ -1,0 +1,50 @@
+\section{Introduction}
+\label{sec:intro}
+
+For every odd integer \(d \ge 3\), the space \(\Sym_d(\CC) = \{A \in M_d(\CC) : A^{\mathsf T} = A\}\) of \(d \times d\) complex symmetric matrices has a Hilbert--Schmidt orthogonal basis of \(d(d+1)/2\) unitary matrices.
+Equivalently, the symmetric Werner--Holevo channel \citep{WernerHolevo2002}
+\begin{equation}\label{eq:werner-holevo}
+  \Phi_d^+(X) = \frac{\Tr(X)\, I_d + X^{\mathsf T}}{d + 1}
+\end{equation}
+has mixed-unitary rank equal to its Choi rank \(d(d+1)/2\) in every dimension \(d \ge 1\).
+
+A quantum channel \(\Psi\) on \(M_d(\CC)\) is mixed-unitary if it acts by applying random unitary gates, \(\Psi(X) = \sum_{\alpha=1}^r p_\alpha U_\alpha X U_\alpha^\dagger\), for probabilities \(p_\alpha > 0\) summing to \(1\) and unitary matrices \(U_\alpha\).
+Its mixed-unitary rank \(N(\Psi)\) is the fewest unitary gates required, which is bounded below by the Choi rank of \(\Psi\).
+For \(\Phi_d^+\), the channel combines the trace part \(\Tr(X)\, I_d\) with the transpose \(X^{\mathsf T}\), and its Choi matrix is \(\frac{2}{d+1} P_{\Sym}\), where \(P_{\Sym}\) projects onto the symmetric subspace of \(\CC^d \otimes \CC^d\), so the Choi rank is \(\dim \Sym_d(\CC) = d(d+1)/2\).
+\citet[Theorem~19]{Girard2022} proved that \(N(\Phi_d^+) = d(d+1)/2\) if and only if \(\Sym_d(\CC)\) has an orthogonal unitary basis (OUB), meaning a family \(\{U_\alpha\}_{\alpha=1}^{d(d+1)/2}\) of symmetric unitary matrices satisfying \(\Tr(U_\alpha^\dagger U_\beta) = d\,\delta_{\alpha\beta}\).
+In that case \(\{\operatorname{vec}(U_\alpha)/\sqrt{d}\}\) is an orthonormal basis of the symmetric subspace and \(\Phi_d^+(X) = \frac{2}{d(d+1)}\sum_{\alpha} U_\alpha X U_\alpha^\dagger\).
+
+\citet[Theorems~21 and~23]{Girard2022} constructed an OUB of \(\Sym_d(\CC)\) for every even \(d \ge 2\) and for \(d = 3\), proved the upper bound \(N(\Phi_d^+) \le d(d+3)/2\) for odd \(d\) \citep[Theorem~22]{Girard2022}, and conjectured that \(N(\Phi_d^+) = d(d+1)/2\) for every positive integer \(d\).
+\citet{LevickRahaman2021} constructed orthogonal unitary bases of \(\Sym_p(\CC)\) for primes \(p \equiv 7 \pmod 8\) via equiangular real projections.
+\citet{Ma2026} introduced chirped circulants, reduced their orthogonality conditions to a square real system of \((d^2 - 1)/4\) phase equations, gave a degree-\(8\) algebraic basis for \(d = 5\), and certified every odd \(3 \le d \le \numMaOddMax\) (hence all \(d \le \numMaAllMax\)) via ball-arithmetic Krawczyk verification.
+
+\begin{theorem}[Main theorem]\label{thm:main-all-odd}
+For every odd integer \(d \ge 3\), there exists an explicit orthogonal unitary basis of \(\Sym_d(\CC)\) consisting of \(d(d+1)/2\) complex symmetric unitary matrices.
+\end{theorem}
+
+\begin{corollary}[Resolution of the conjecture of Girard et al.]\label{cor:all-dimensions}
+For every integer \(d \ge 1\), the symmetric Werner--Holevo channel \(\Phi_d^+\) on \(M_d(\CC)\) satisfies \(N(\Phi_d^+) = d(d+1)/2\).
+\end{corollary}
+
+\begin{proof}
+For \(d = 1\), \(\Sym_1(\CC) = \CC\) has the one-element unitary basis \(\{1\}\).
+Even dimensions \(d \ge 2\) are given by \citet[Theorem~21]{Girard2022}.
+Odd dimensions \(d \ge 3\) follow from \cref{thm:main-all-odd} and \citet[Theorem~19]{Girard2022}.
+\end{proof}
+
+Asymptotic graph-decomposition theorems such as the resolution of the Oberwolfach problem \citep{GlockJoosKimKuhnOsthus2021} yield decompositions only above an ineffective threshold \(d_0\).
+The proof of \cref{thm:main-all-odd} uses no asymptotic existence theorem and no threshold \(d_0\).
+Every odd \(d \ge \numSchedMin\) is built by blowing up explicit cyclic two-layer quotient decompositions of \(K_{(d-1)/2}\) into spanning rounds composed of small unitary blocks \(B_3, B_4, B_5\) and blown-up cycles \(C_m[2K_1]\).
+Every round is phase-labeled by \(\numBaseTiles\) finite integer base tiles and two local cycle-splicing lemmas, yielding \(\numInfiniteClasses\) closed-form infinite residue classes modulo \(8\) and \(\numFiniteExceptions\) finite schedules (\cref{fig:coverage-roadmap,tab:coverage-families}).
+Dimension \(d = 3\) uses an explicit \(\numDThreeBasis\)-matrix basis over \(\QQ(\omega, \sqrt{2}, \sqrt{3}, \sqrt{-5})\), and dimensions \(d \in \{5, 7, 9, 11, 13\}\) use zero-float integer root isolation with Banach--Krawczyk contraction for chirped circulants.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_coverage_roadmap}
+  \caption{\textbf{Every odd dimension \(d \ge 1\) falls into an explicit construction branch with zero asymptotic cutoff.}
+  Cells display odd dimensions \(d = 8k + r\) arranged by residue \(r \in \{1, 3, 5, 7\}\) modulo \(8\).
+  Gold marks closed-form scalar and radical bases (\(d = 1, 3\)), plum marks the \(\numChirpedCount\) zero-float Krawczyk-certified chirped circulants (\(d \in \{5, 7, 9, 11, 13\}\)), blue marks the \(\numFiniteExceptions\) finite explicit quotient schedules (\(d \in \{15, 19, 21, 23, 27, 35\}\)), and terracotta marks the \(\numInfiniteClasses\) closed-form infinite quotient classes extending to infinity with the stated cyclic round block shapes.}
+  \label{fig:coverage-roadmap}
+\end{figure}
+
+\input{tables/tab_coverage_families}

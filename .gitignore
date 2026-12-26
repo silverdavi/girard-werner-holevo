@@ -1,0 +1,27 @@
+# Environments and secrets
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Lean 4 build artifacts
+formal/*.olean
+formal/*.ilean
+formal/*.c
+formal/lean.log
+formal/axioms.log
+
+# LaTeX auxiliary files
+paper_source/*.aux
+paper_source/*.bbl
+paper_source/*.blg
+paper_source/*.fdb_latexmk
+paper_source/*.fls
+paper_source/*.log
+paper_source/*.out
+paper_source/*.synctex.gz
+paper_source/*.toc
+
+# OS files
+.DS_Store
